@@ -79,7 +79,14 @@
       if (y >= s.offsetTop - 140) current = s.id;
     }
     navLinks.forEach((link) => {
-      link.classList.toggle('is-active', link.getAttribute('href') === '#' + current);
+      const active = link.getAttribute('href') === '#' + current;
+      link.classList.toggle('is-active', active);
+      // Keep assistive tech in sync with the visual active state
+      if (active) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
     });
 
     ticking = false;
@@ -416,4 +423,56 @@
       }
     });
   }
+
+  /* ---------------------------------------------------------
+     16. Arcade: load games.js on demand
+     ---------------------------------------------------------
+     games.js is ~26 KB and most visitors never open the arcade, so it is
+     deliberately absent from the initial payload. It is fetched the first
+     time a play trigger is hovered, focused, or clicked.
+     --------------------------------------------------------- */
+  (function lazyGames() {
+    const tag = $('script[data-games-src]');
+    const src = tag ? tag.dataset.gamesSrc : 'games.js';
+    const TRIGGERS = '#playSerpents, [data-game]';
+    let state = 'idle'; // idle → loading → ready
+
+    function load() {
+      if (state === 'ready') return Promise.resolve();
+      if (state === 'loading') {
+        return new Promise((res) => document.addEventListener('rabin:games', res, { once: true }));
+      }
+      state = 'loading';
+      return new Promise((res, rej) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload = () => {
+          state = 'ready';
+          document.dispatchEvent(new Event('rabin:games'));
+          res();
+        };
+        s.onerror = () => { state = 'idle'; rej(new Error('games.js failed to load')); };
+        document.head.appendChild(s);
+      });
+    }
+
+    // Warm the fetch as soon as the visitor shows intent.
+    document.addEventListener('pointerover', (e) => {
+      if (e.target.closest && e.target.closest(TRIGGERS)) load().catch(() => { });
+    }, true);
+    document.addEventListener('focusin', (e) => {
+      if (e.target.closest && e.target.closest(TRIGGERS)) load().catch(() => { });
+    });
+
+    // Capture phase runs before games.js's own bubble listener. While the file
+    // is still in flight we swallow the click, then replay it once its handler
+    // is bound so the very first click still opens the game.
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest && e.target.closest(TRIGGERS);
+      if (!trigger || state === 'ready') return;
+      e.preventDefault();
+      e.stopPropagation();
+      load().then(() => trigger.click()).catch(() => { });
+    }, true);
+  })();
 })();

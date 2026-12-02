@@ -6,32 +6,97 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#06070d" />
   <meta name="description"
-    content="Rabin Humagain — Web Developer & Problem Solver. BIM student building clean, functional web experiences with HTML, CSS, JavaScript, Java and Node.js." />
+    content="Rabin Humagain — Web Developer & Problem Solver from Nepal. BIM student building clean, functional web experiences with HTML, CSS, JavaScript, Java and Node.js." />
   <meta name="author" content="Rabin Humagain" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <!-- Ownership verification: institutional email, kept as plain text so
+       OpenReview and other services can confirm this site belongs to Rabin.
+       (Cloudflare's Email Obfuscation rewrites mailto: hrefs, so the raw
+       string must also exist as visible page text — see the contact section.) -->
   <meta name="email" content="rabin.bim81@hsm.edu.np" />
   <link rel="me" href="mailto:rabin.bim81@hsm.edu.np" />
-  <meta name="google-site-verification" content="rabin.bim81@hsm.edu.np" />
+  <link rel="me" href="https://github.com/Rabin-Humagain" />
 
-  <!-- Open Graph -->
+  <!-- Canonical: consolidates / and /index.html, which both serve 200 -->
+  <link rel="canonical" href="https://www.rabinhumagain.com.np/" />
+
+  <title>Rabin Humagain — Web Developer &amp; BIM Student | Portfolio</title>
+
+  <!-- Open Graph. NOTE: og:image MUST be an absolute URL — relative paths are
+       silently dropped by Facebook, LinkedIn, WhatsApp, Slack and Telegram. -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Rabin Humagain — Web Developer & Problem Solver" />
+  <meta property="og:site_name" content="Rabin Humagain" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://www.rabinhumagain.com.np/" />
+  <meta property="og:title" content="Rabin Humagain — Web Developer &amp; BIM Student" />
   <meta property="og:description"
-    content="Portfolio of Rabin Humagain — web developer, BIM student, and lifelong problem solver." />
-  <meta property="og:image" content="assets/portfolio.jpeg" />
+    content="Portfolio of Rabin Humagain — web developer, BIM student, and lifelong problem solver building clean, functional experiences on the web." />
+  <meta property="og:image" content="https://www.rabinhumagain.com.np/assets/og-cover.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Rabin Humagain — Web Developer & BIM Student" />
 
-  <title>Rabin Humagain — Web Developer &amp; Problem Solver</title>
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rabin Humagain — Web Developer &amp; BIM Student" />
+  <meta name="twitter:description"
+    content="Portfolio of Rabin Humagain — web developer, BIM student, and lifelong problem solver." />
+  <meta name="twitter:image" content="https://www.rabinhumagain.com.np/assets/og-cover.jpg" />
+  <meta name="twitter:image:alt" content="Rabin Humagain — Web Developer & BIM Student" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%A8%E2%80%8D%F0%9F%92%BB%3C/text%3E%3C/svg%3E" />
+
+  <!-- Icons: PNG set so Google's mobile results and iOS home screens render it -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- LCP: the hero headshot is the largest paint, so hint it early -->
+  <link rel="preload" as="image" href="assets/portfolio.jpeg" fetchpriority="high" />
 
   <!-- Cache-busting: bump ?v= on every deploy so a stale CDN/browser cache
        (e.g. Cloudflare in front of GitHub Pages) can never serve old CSS/JS. -->
-  <link rel="stylesheet" href="styles.css?v=20260928" />
+  <link rel="stylesheet" href="styles.css?v=20261202" />
+
+  <!-- Structured data: lets Google build a Person rich result / knowledge panel -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://www.rabinhumagain.com.np/#person",
+    "name": "Rabin Humagain",
+    "givenName": "Rabin",
+    "familyName": "Humagain",
+    "url": "https://www.rabinhumagain.com.np/",
+    "mainEntityOfPage": "https://www.rabinhumagain.com.np/",
+    "image": "https://www.rabinhumagain.com.np/assets/portfolio.jpeg",
+    "jobTitle": "Web Developer",
+    "description": "Web developer and BIM student from Nepal building clean, functional web experiences with HTML, CSS, JavaScript, Java and Node.js.",
+    "email": "mailto:rabinhumagain444@gmail.com",
+    "nationality": { "@type": "Country", "name": "Nepal" },
+    "address": { "@type": "PostalAddress", "addressCountry": "NP" },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Hetauda School of Management and Social Sciences"
+    },
+    "knowsAbout": [
+      "Web Development", "HTML", "CSS", "JavaScript", "Java", "Node.js",
+      "React", "TypeScript", "Supabase", "UI Design"
+    ],
+    "sameAs": [
+      "https://github.com/Rabin-Humagain",
+      "https://studywithrabin.lovable.app"
+    ],
+    "worksFor": { "@type": "Organization", "name": "Freelance" }
+  }
+  </script>
 
   <!-- Enable JS-only enhancements (reveal animations, preloader) -->
   <script>
@@ -47,6 +112,9 @@
 </head>
 
 <body>
+  <!-- ===== SKIP LINK (keyboard / screen-reader users) ===== -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
   <!-- ===== SVG ICON SPRITE ===== -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <symbol id="i-github" viewBox="0 0 24 24">
@@ -173,7 +241,7 @@
       </a>
 
       <nav class="nav__links" id="navLinks" aria-label="Primary">
-        <a href="#home" class="nav__link is-active">Home</a>
+        <a href="#home" class="nav__link is-active" aria-current="page">Home</a>
         <a href="#about" class="nav__link">About</a>
         <a href="#skills" class="nav__link">Skills</a>
         <a href="#projects" class="nav__link">Work</a>
@@ -198,7 +266,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <!-- ===== HERO ===== -->
     <section class="hero" id="home">
       <div class="container hero__grid">
@@ -915,8 +983,9 @@
     </div>
   </div>
 
-  <script src="script.js?v=20260927"></script>
-  <script src="games.js?v=20260927-4"></script>
+  <!-- games.js (~26 KB) is NOT loaded up front — script.js injects it the first
+       time the arcade is actually used. Most visitors never open it. -->
+  <script src="script.js?v=20261202" defer data-games-src="games.js?v=20261202"></script>
 </body>
 
 </html>
